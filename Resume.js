@@ -1,5 +1,6 @@
 (() => {
   const root = document.querySelector('#resume');
+  if (!root || root.dataset.rendered === 'true') return;
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;

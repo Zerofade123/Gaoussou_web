@@ -7,12 +7,13 @@
   const mobileActions = document.createElement('div');
   mobileActions.className = 'nav-mobile-actions';
   const mobileResumeLink = document.createElement('a');
-  mobileResumeLink.href = 'resume.html';
+  mobileResumeLink.href = '/resume.html';
   mobileResumeLink.textContent = 'View résumé';
   mobileActions.append(mobileResumeLink);
   nav.append(mobileActions);
 
-  const preferredTheme = localStorage.getItem('theme');
+  let preferredTheme;
+  try { preferredTheme = localStorage.getItem('theme'); } catch { /* Theme storage may be unavailable. */ }
   const useLight = preferredTheme === 'light' || (!preferredTheme && matchMedia('(prefers-color-scheme: light)').matches);
 
   function setTheme(light) {
@@ -26,7 +27,7 @@
   themeToggle.addEventListener('click', () => {
     const light = !document.body.classList.contains('light');
     setTheme(light);
-    localStorage.setItem('theme', light ? 'light' : 'dark');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* Keep the active theme for this visit. */ }
   });
 
   navToggle.addEventListener('click', () => {
@@ -98,7 +99,7 @@
 
   async function renderProjects() {
     const grid = document.querySelector('#projects-grid');
-    if (!grid) return;
+    if (!grid || grid.dataset.rendered === 'true') return;
     try {
       const { projects = [] } = await loadContent('content/projects.json');
       grid.replaceChildren();
@@ -141,7 +142,7 @@
 
   async function renderCredentials() {
     const grid = document.querySelector('#credentials-grid');
-    if (!grid) return;
+    if (!grid || grid.dataset.rendered === 'true') return;
     try {
       const { credentials = [] } = await loadContent('content/credentials.json');
       grid.replaceChildren();
