@@ -84,6 +84,18 @@
       "image": "/assets/uploads/BITWISE STUDIO.png",
       "featured": false,
       "published": true
+    },
+    {
+      "title": "Ayllo — Build for Humanity",
+      "category": "Community Web Application",
+      "status": "Team prototype",
+      "summary": "A team-built neighborhood reuse app that matches household needs with furniture and other items and helps neighbors arrange private pickup. Honorable Mention, Second CUNY AI Innovation Challenge (2026).",
+      "details": "Technical contributor on the BFH team. The hackathon demo showed AI-assisted item descriptions and matching, plus a test call connecting a requester and giver. Prototype: https://ayllo-eta.vercel.app",
+      "link": "https://github.com/Zerofade123/NeighborLine---BFH-Team",
+      "linkLabel": "View on GitHub",
+      "image": "/assets/uploads/Ayllo-hackathon-demo.png",
+      "featured": false,
+      "published": true
     }
   ]
 }
