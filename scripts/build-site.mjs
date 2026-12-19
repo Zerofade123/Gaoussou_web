@@ -119,7 +119,6 @@ for(const entry of pages) {
   }
   if(entry[0]==='credentials.html') html=html.replace('id="credentials-grid" aria-live="polite"><p class="content-loading">Loading credentials…</p>','id="credentials-grid" data-rendered="true">'+credentials.map(credentialCard).join('\n')).replace(/<noscript><p class="content-error">[^<]*<\/p><\/noscript>/g,'');
   if(entry[0]==='resume.html') html=html.replace('id="resume"><p class="loading">Loading résumé…</p>','id="resume" data-rendered="true">'+renderResume());
-  if(entry[0]==='index.html') html=html.replace('<h1 id="hero-title">','<h1 id="hero-title"><span class="sr-only">Gaoussou Douga Keita — Software Engineering Portfolio. </span>');
   html=transform(html,entry,entity);
   await writeFile(path.join(out,entry[0]),html);
   sitemap.push(entry[1]);
